@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Brand palette (from color.md) */
+--brand-primary: #0c234b;
+  --brand-secondary:#1C4D8D;
+  --brand-text:#0F172A;
+  --brand-bg-light: #ffffff;
+  --brand-gray: #90a8b4;
+  --brand-red: #f03c3c;
+  --brand-orange: #ff6e00;
+  --brand-blue: #00b7dd;
+  --brand-green: #00bda6;
+  --brand-destructive: #e7000b;
+  --brand-constructive: #22c55e;
+
+  /* Core semantic tokens (shadcn/tailwind variables) */
+  --background: var(--brand-bg-light);
+  --foreground: var(--brand-text);
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: #ffffff;
+
+  --muted: #ffffff;
+  --muted-foreground: #5b6a72;
+
+  --accent: color-mix(in oklab, var(--brand-blue) 18%, #ffffff);
+  --accent-foreground: #0b0b0b;
+
+  --destructive: var(--brand-destructive);
+  --success: var(--brand-constructive);
+  --warning: var(--brand-orange);
+  --info: var(--brand-blue);
+
+  --border: color-mix(in oklab, var(--brand-gray) 35%, #ffffff);
+  --input: color-mix(in oklab, var(--brand-gray) 35%, #ffffff);
+  --ring: color-mix(in oklab, var(--brand-secondary) 55%, #ffffff);
+
+  /* Optional charts (keep visually aligned with brand) */
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-secondary);
+  --chart-3: var(--brand-blue);
+  --chart-4: var(--brand-green);
+  --chart-5: var(--brand-orange);
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: #0b0b12;
+  --foreground: #f3f4f6;
+  --brand-text: #cfe2fd;
+  --card: #111827;
+  --card-foreground: var(--foreground);
+  --popover: #111827;
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: #ffffff;
+
+  --muted: #111827;
+  --muted-foreground: color-mix(in oklab, var(--brand-gray) 70%, #ffffff);
+
+  --accent: color-mix(in oklab, var(--brand-blue) 22%, #111827);
+  --accent-foreground: var(--foreground);
+
+  --destructive: var(--brand-destructive);
+  --success: var(--brand-constructive);
+  --warning: var(--brand-orange);
+  --info: var(--brand-blue);
+
+  --border: color-mix(in oklab, #ffffff 14%, #111827);
+  --input: color-mix(in oklab, #ffffff 16%, #111827);
+  --ring: color-mix(in oklab, var(--brand-secondary) 55%, #111827);
+
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-secondary);
+  --chart-3: var(--brand-blue);
+  --chart-4: var(--brand-green);
+  --chart-5: var(--brand-orange);
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
