@@ -10,7 +10,17 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const commentsData = [
+// Comment-এর জন্য ইন্টারফেস বা টাইপ নির্ধারণ
+interface CommentItem {
+  id: string | number;
+  article: string;
+  comment: string;
+  time: string;
+  likes: number;
+  liked: boolean;
+}
+
+const commentsData: CommentItem[] = [
   {
     id: 1,
     article: "AI is Changing the World",
@@ -41,31 +51,26 @@ const commentsData = [
 ];
 
 export default function CommentsPage() {
-  const [comments, setComments] = useState(commentsData);
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-  const [commentData, setCommentData] = useState([]);
+  // লোকাল স্টেট বা ব্যাকএন্ড এপিআই ডেটা হ্যান্ডেল করার জন্য একটি স্টেটই যথেষ্ট
+  const [comments, setComments] = useState<CommentItem[]>(commentsData);
 
   useEffect(() => {
     fetch("/api/comments")
       .then((res) => res.json())
-      .then((data) => setCommentData(data));
+      .then((data) => {
+        if (data && data.length > 0) {
+          setComments(data);
+        }
+      })
+      .catch((err) => console.error("Error fetching comments:", err));
   }, []);
 
-  console.log("commentData is", commentData);
-
-  const deleteComment = (id) => {
-=======
-  const deleteComment = (id : any) => {
->>>>>>> development
-=======
-  const deleteComment = (id : any) => {
->>>>>>> development
+  // ডুপ্লিকেট এবং ভাঙা ফাংশনটি ঠিক করা হয়েছে
+  const deleteComment = (id: any) => {
     setComments(comments.filter((c) => c.id !== id));
   };
 
-  const toggleLike = (id : any) => {
+  const toggleLike = (id: any) => {
     setComments(
       comments.map((c) =>
         c.id === id

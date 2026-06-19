@@ -7,34 +7,50 @@
 
 "use client";
 
-import { useState, useCallback, useRef } from "react";                     // ← CHANGED: added useCallback
+import { useState, useCallback, useRef } from "react"; // ← CHANGED: added useCallback
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Select, SelectTrigger, SelectContent, SelectItem, SelectValue,
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+  SelectValue,
 } from "@/components/ui/select";
 import {
-  UploadCloud, Bold, Italic, List, Quote, Sparkles, Save, Send,
-  ShieldCheck, Fingerprint, BrainCircuit, Loader2, ImageIcon, X,
-  CheckCircle2, AlertCircle, RefreshCw,
+  UploadCloud,
+  Bold,
+  Italic,
+  List,
+  Quote,
+  Sparkles,
+  Save,
+  Send,
+  ShieldCheck,
+  Fingerprint,
+  BrainCircuit,
+  Loader2,
+  ImageIcon,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  RefreshCw,
 } from "lucide-react";
 // import ResponsiveEditorNav from "./EditorNav";
 
 // ← CHANGED: import all API hooks from the hooks file
 
-
-import { useAiAudit } from "@/app/Project-dashboard/hooks/useAiAudite";
-import { useSeoScore } from "@/app/Project-dashboard/hooks/useSeoScore";
-import { useSaveArticle } from "@/app/Project-dashboard/hooks/useSaveArticle";
-
-import { useuploadToCloudinary } from "@/app/Project-dashboard/hooks/useuploadToCloudinary";
-
-
-import { type AuditIssue,
+import {
+  type AuditIssue,
   type SeoCheck,
-  type ArticleStatus} from "@/types/editor";
+  type ArticleStatus,
+} from "@/types/editor";
+import { useAiAudit } from "@/app/Project-Dashboard/hooks/useAiAudite";
+import { useSeoScore } from "@/app/Project-Dashboard/hooks/useSeoScore";
+import { useSaveArticle } from "@/app/Project-Dashboard/hooks/useSaveArticle";
+import { useuploadToCloudinary } from "@/app/Project-Dashboard/hooks/useuploadToCloudinary";
 
 // ─── Inline sub-components (unchanged from your original) ─────────────────────
 
@@ -52,7 +68,7 @@ const CustomBadge = ({
     outline: "bg-transparent text-slate-500 border-slate-200",
     success: "bg-emerald-50 text-emerald-700 border-emerald-100",
     warning: "bg-amber-50 text-amber-700 border-amber-100",
-    error:   "bg-rose-50 text-rose-700 border-rose-100",
+    error: "bg-rose-50 text-rose-700 border-rose-100",
   };
   return (
     <span
@@ -72,7 +88,9 @@ const CustomProgress = ({
   colorClass?: string;
   className?: string;
 }) => (
-  <div className={`w-full bg-slate-100 h-1.5 rounded-full overflow-hidden ${className}`}>
+  <div
+    className={`w-full bg-slate-100 h-1.5 rounded-full overflow-hidden ${className}`}
+  >
     <div
       className={`h-full transition-all duration-500 ${colorClass}`}
       style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
@@ -128,7 +146,13 @@ function ScoreMini({
 // ← CHANGED: issue card using real API data shape
 const ISSUE_STYLES: Record<
   AuditIssue["type"],
-  { wrap: string; badgeBg: string; label: string; sev: string; textColor: string }
+  {
+    wrap: string;
+    badgeBg: string;
+    label: string;
+    sev: string;
+    textColor: string;
+  }
 > = {
   hallucination: {
     wrap: "bg-rose-50 border-rose-100",
@@ -165,16 +189,22 @@ function IssueCard({ issue }: { issue: AuditIssue }) {
   return (
     <div className={`p-3 border rounded-xl space-y-2 ${s.wrap}`}>
       <div className="flex items-center justify-between">
-        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${s.badgeBg}`}>
+        <span
+          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${s.badgeBg}`}
+        >
           {s.label}
         </span>
         <span className={`text-[10px] font-bold capitalize ${s.sev}`}>
           {issue.severity} severity
         </span>
       </div>
-      <p className={`text-xs font-medium ${s.textColor}`}>{issue.description}</p>
+      <p className={`text-xs font-medium ${s.textColor}`}>
+        {issue.description}
+      </p>
       {issue.quote && (
-        <div className={`text-[10px] italic bg-white/50 p-2 rounded-lg ${s.textColor}`}>
+        <div
+          className={`text-[10px] italic bg-white/50 p-2 rounded-lg ${s.textColor}`}
+        >
           "{issue.quote}"
         </div>
       )}
@@ -209,14 +239,18 @@ function Toast({
 }) {
   const bg: Record<ToastType, string> = {
     success: "bg-emerald-600",
-    error:   "bg-rose-600",
-    info:    "bg-indigo-600",
+    error: "bg-rose-600",
+    info: "bg-indigo-600",
   };
   return (
     <div
       className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold text-white ${bg[type]}`}
     >
-      {type === "success" ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}
+      {type === "success" ? (
+        <CheckCircle2 size={15} />
+      ) : (
+        <AlertCircle size={15} />
+      )}
       {message}
       <button onClick={onClose}>
         <X size={13} className="opacity-70 hover:opacity-100" />
@@ -228,73 +262,78 @@ function Toast({
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function EnterpriseArticleEditor() {
-
   // ── Form state ────────────────────────────────────────────────────────────
   // ← CHANGED: unified, controlled form state (was split / partially uncontrolled)
   const [form, setForm] = useState({
-    title:           "Understanding Neumorphism in 2026 Web Design",
-    content:         "The soft-UI trend is making a sophisticated comeback...",
-    contentType:     "ai_generated" as "ai_generated" | "manual",
-    metaTitle:       "Neumorphism in 2026",
+    title: "Understanding Neumorphism in 2026 Web Design",
+    content: "The soft-UI trend is making a sophisticated comeback...",
+    contentType: "ai_generated" as "ai_generated" | "manual",
+    metaTitle: "Neumorphism in 2026",
     metaDescription: "Is Neumorphism back? Let's look at the data.",
-    focusKeyword:    "neumorphism",
-    tags:            "",
-    category:        "design",
-    imageUrl:        "",
+    focusKeyword: "neumorphism",
+    tags: "",
+    category: "design",
+    imageUrl: "",
   });
-  
-//   const [content, setContent] = useState(form.content); // ← CHANGED: content is now part of form state
-// const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-//  const applyFormat = (before: string, after: string = before) => {
-//   const textarea = textareaRef.current;
-//   console.log("Applying format:", { before, after, content });
-//   if (!textarea) return;
+  //   const [content, setContent] = useState(form.content); // ← CHANGED: content is now part of form state
+  // const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-//   const start = textarea.selectionStart;
-//   const end = textarea.selectionEnd;
+  //  const applyFormat = (before: string, after: string = before) => {
+  //   const textarea = textareaRef.current;
+  //   console.log("Applying format:", { before, after, content });
+  //   if (!textarea) return;
 
-//   const selectedText = content.substring(start, end);
+  //   const start = textarea.selectionStart;
+  //   const end = textarea.selectionEnd;
 
-//   const newText =
-//     content.substring(0, start) +
-//     before +
-//     selectedText +
-//     after +
-//     content.substring(end);
+  //   const selectedText = content.substring(start, end);
 
-//   setContent(newText);
-// };
+  //   const newText =
+  //     content.substring(0, start) +
+  //     before +
+  //     selectedText +
+  //     after +
+  //     content.substring(end);
 
-
+  //   setContent(newText);
+  // };
 
   const patch = (update: Partial<typeof form>) =>
     setForm((prev) => ({ ...prev, ...update }));
 
   // ── Image upload state ────────────────────────────────────────────────────
-  const [isUploading, setIsUploading] = useState(false);       // ← CHANGED: now uses uploadToCloudinary
+  const [isUploading, setIsUploading] = useState(false); // ← CHANGED: now uses uploadToCloudinary
 
   // ── AI content generation state ─────────────────────────────────────────
   const [isGeneratingContent, setIsGeneratingContent] = useState(false);
-  const [activeSaveAction, setActiveSaveAction] = useState<ArticleStatus | null>(null);
+  const [activeSaveAction, setActiveSaveAction] =
+    useState<ArticleStatus | null>(null);
 
   // ── Toast ─────────────────────────────────────────────────────────────────
-  const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null);
-  const showToast = useCallback((message: string, type: ToastType = "success") => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 4000);
-  }, []);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: ToastType;
+  } | null>(null);
+  const showToast = useCallback(
+    (message: string, type: ToastType = "success") => {
+      setToast({ message, type });
+      setTimeout(() => setToast(null), 4000);
+    },
+    [],
+  );
 
   // ── API hooks ─────────────────────────────────────────────────────────────
   // ← CHANGED: all three hooks replace the manual fetch logic
-  const audit   = useAiAudit();
-  const seo     = useSeoScore({                                 // auto-recalcs on change
-    title:           form.title,
-    content:         form.content,
-    metaTitle:       form.metaTitle,
+  const audit = useAiAudit();
+  const seo = useSeoScore({
+    // auto-recalcs on change
+    title: form.title,
+    content: form.content,
+    metaTitle: form.metaTitle,
     metaDescription: form.metaDescription,
-    focusKeyword:    form.focusKeyword,
-    tags:            form.tags,
+    focusKeyword: form.focusKeyword,
+    tags: form.tags,
   });
   const article = useSaveArticle();
 
@@ -361,7 +400,10 @@ Create a clear structure with short sections/headings and plain text output (no 
       patch({ contentType: "ai_generated", content: generated });
       showToast("AI content generated.", "success");
     } catch (err: unknown) {
-      showToast(err instanceof Error ? err.message : "AI generation failed.", "error");
+      showToast(
+        err instanceof Error ? err.message : "AI generation failed.",
+        "error",
+      );
     } finally {
       setIsGeneratingContent(false);
     }
@@ -374,7 +416,7 @@ Create a clear structure with short sections/headings and plain text output (no 
     try {
       const ok = await article.save(
         { ...form, seoScore: seo.data?.score ?? 0 },
-        status
+        status,
       );
       if (ok) {
         const message =
@@ -407,21 +449,22 @@ Create a clear structure with short sections/headings and plain text output (no 
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans">
-
       {/* Toast */}
       {toast && (
-        <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
       )}
 
       {/* Top nav — ← CHANGED: onAction now calls handleSave */}
       {/* <ResponsiveEditorNav onAction={handleNavAction} /> */}
 
       <main className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0">
-
         {/* ── LEFT: Main Editor ──────────────────────────────────────────── */}
         <section className="lg:col-span-8 p-12 border-r border-slate-200 bg-white min-h-screen">
           <div className="max-w-3xl mx-auto space-y-10">
-
             {/* Content type toggle — ← CHANGED: controlled */}
             <div className="flex items-center gap-4">
               <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
@@ -496,7 +539,10 @@ Create a clear structure with short sections/headings and plain text output (no 
                 <label className="relative group rounded-[32px] overflow-hidden bg-slate-50 border-2 border-dashed border-slate-200 h-80 flex flex-col items-center justify-center transition-all hover:bg-slate-100/50 hover:border-indigo-300 cursor-pointer">
                   {isUploading ? (
                     <div className="flex flex-col items-center gap-3">
-                      <Loader2 className="animate-spin text-indigo-600" size={40} />
+                      <Loader2
+                        className="animate-spin text-indigo-600"
+                        size={40}
+                      />
                       <p className="text-sm font-bold text-indigo-600 animate-pulse">
                         Uploading to Cloud...
                       </p>
@@ -529,24 +575,24 @@ Create a clear structure with short sections/headings and plain text output (no 
             <div className="space-y-6">
               <div className="sticky top-[72px] flex items-center gap-2 p-2 bg-white border border-slate-100 shadow-xl shadow-slate-200/50 rounded-2xl z-20">
                 <ToolbarIcon
-                 icon={<Bold size={18} />}
-                 title="Bold"
+                  icon={<Bold size={18} />}
+                  title="Bold"
                   // onClick={() => applyFormat("**", "**")}
                 />
                 <ToolbarIcon
-                icon={<List size={18} />}
-               title="List"
-            //  onClick={() => applyFormat("\n- ", "")}
-            />
-               <ToolbarIcon
-               icon={<Italic size={18} />}
-             title="Italic"
-              // onClick={() => applyFormat("*", "*")}
-              />
-               <ToolbarIcon
-             icon={<Quote size={18} />}
-             title="Quote"
-            // onClick={() => applyFormat("> ", "")}
+                  icon={<List size={18} />}
+                  title="List"
+                  //  onClick={() => applyFormat("\n- ", "")}
+                />
+                <ToolbarIcon
+                  icon={<Italic size={18} />}
+                  title="Italic"
+                  // onClick={() => applyFormat("*", "*")}
+                />
+                <ToolbarIcon
+                  icon={<Quote size={18} />}
+                  title="Quote"
+                  // onClick={() => applyFormat("> ", "")}
                 />
                 <div className="h-6 w-px bg-slate-200 mx-1" />
                 {/* ← CHANGED: AI Refine button triggers audit */}
@@ -568,9 +614,7 @@ Create a clear structure with short sections/headings and plain text output (no 
 
               {/* ← CHANGED: controlled value */}
               <Textarea
-              //  ref={textareaRef}
-              
-             
+                //  ref={textareaRef}
 
                 className="w-full min-h-[800px] border-none focus:ring-0 text-xl leading-relaxed font-serif placeholder:text-slate-200"
                 placeholder="Start writing..."
@@ -630,12 +674,12 @@ Create a clear structure with short sections/headings and plain text output (no 
 
         {/* ── RIGHT: Intelligence & SEO ──────────────────────────────────── */}
         <aside className="lg:col-span-4 bg-[#F8FAFC] h-[calc(100vh-65px)] sticky top-[65px] overflow-y-auto p-8 space-y-8">
-
           {/* 1. AI Audit Panel — ← CHANGED: fully dynamic */}
           <div className="space-y-4">
             <h3 className="flex items-center justify-between font-bold text-slate-800 tracking-tight">
               <span className="flex items-center gap-2">
-                <BrainCircuit size={20} className="text-indigo-600" /> AI Content Audit
+                <BrainCircuit size={20} className="text-indigo-600" /> AI
+                Content Audit
               </span>
               <button
                 onClick={handleRunAudit}
@@ -653,12 +697,16 @@ Create a clear structure with short sections/headings and plain text output (no 
 
             <Card className="rounded-[24px] border-none shadow-sm bg-white overflow-hidden">
               <CardContent className="p-6 space-y-6">
-
                 {/* Loading state */}
                 {audit.loading && (
                   <div className="flex flex-col items-center gap-3 py-8 text-slate-400">
-                    <Loader2 size={30} className="animate-spin text-indigo-400" />
-                    <p className="text-xs font-semibold">Analyzing with Gemini…</p>
+                    <Loader2
+                      size={30}
+                      className="animate-spin text-indigo-400"
+                    />
+                    <p className="text-xs font-semibold">
+                      Analyzing with Gemini…
+                    </p>
                   </div>
                 )}
 
@@ -723,7 +771,8 @@ Create a clear structure with short sections/headings and plain text output (no 
                   <div className="flex flex-col items-center gap-2 py-8 text-slate-300">
                     <BrainCircuit size={30} />
                     <p className="text-xs font-semibold text-center text-slate-400">
-                      Click <span className="text-indigo-400">Run</span> to audit your content.
+                      Click <span className="text-indigo-400">Run</span> to
+                      audit your content.
                     </p>
                   </div>
                 )}
@@ -734,14 +783,17 @@ Create a clear structure with short sections/headings and plain text output (no 
           {/* 2. SEO Panel — ← CHANGED: inputs are controlled, score is live */}
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 font-bold text-slate-800 tracking-tight">
-              <ShieldCheck size={20} className="text-emerald-600" /> SEO Optimization
+              <ShieldCheck size={20} className="text-emerald-600" /> SEO
+              Optimization
               {seo.loading && (
-                <Loader2 size={13} className="animate-spin text-slate-400 ml-auto" />
+                <Loader2
+                  size={13}
+                  className="animate-spin text-slate-400 ml-auto"
+                />
               )}
             </h3>
 
             <Card className="rounded-[24px] border-none shadow-sm bg-white p-6 space-y-5">
-
               {/* Focus keyword */}
               <div className="space-y-2">
                 <label className="text-[11px] font-bold uppercase text-slate-400">
@@ -763,7 +815,9 @@ Create a clear structure with short sections/headings and plain text output (no 
                   </label>
                   <span
                     className={`text-[10px] font-semibold ${
-                      form.metaTitle.length > 60 ? "text-rose-500" : "text-slate-400"
+                      form.metaTitle.length > 60
+                        ? "text-rose-500"
+                        : "text-slate-400"
                     }`}
                   >
                     {form.metaTitle.length}/60
@@ -784,7 +838,9 @@ Create a clear structure with short sections/headings and plain text output (no 
                   </label>
                   <span
                     className={`text-[10px] font-semibold ${
-                      form.metaDescription.length > 160 ? "text-rose-500" : "text-slate-400"
+                      form.metaDescription.length > 160
+                        ? "text-rose-500"
+                        : "text-slate-400"
                     }`}
                   >
                     {form.metaDescription.length}/160
@@ -799,8 +855,12 @@ Create a clear structure with short sections/headings and plain text output (no 
 
               {/* Live SEO score */}
               <div className="flex items-center justify-between pt-2">
-                <span className="text-sm font-semibold text-slate-600">SEO Health Score</span>
-                <span className={`text-sm font-bold ${scoreTextColor(seo.data?.score ?? 0)}`}>
+                <span className="text-sm font-semibold text-slate-600">
+                  SEO Health Score
+                </span>
+                <span
+                  className={`text-sm font-bold ${scoreTextColor(seo.data?.score ?? 0)}`}
+                >
                   {seo.data?.score ?? "—"}/100
                 </span>
               </div>
@@ -818,14 +878,24 @@ Create a clear structure with short sections/headings and plain text output (no 
                   {seo.data.checks.map((check: SeoCheck, i: number) => (
                     <div key={i} className="flex items-start gap-2">
                       {check.passed ? (
-                        <CheckCircle2 size={13} className="text-emerald-500 mt-0.5 shrink-0" />
+                        <CheckCircle2
+                          size={13}
+                          className="text-emerald-500 mt-0.5 shrink-0"
+                        />
                       ) : (
-                        <AlertCircle size={13} className="text-amber-400 mt-0.5 shrink-0" />
+                        <AlertCircle
+                          size={13}
+                          className="text-amber-400 mt-0.5 shrink-0"
+                        />
                       )}
                       <div>
-                        <p className="text-xs font-semibold text-slate-700">{check.label}</p>
+                        <p className="text-xs font-semibold text-slate-700">
+                          {check.label}
+                        </p>
                         {!check.passed && check.tip && (
-                          <p className="text-[10px] text-slate-400 mt-0.5">{check.tip}</p>
+                          <p className="text-[10px] text-slate-400 mt-0.5">
+                            {check.tip}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -838,7 +908,8 @@ Create a clear structure with short sections/headings and plain text output (no 
           {/* 3. Classification — ← CHANGED: fully controlled */}
           <div className="space-y-4 pb-12">
             <h3 className="flex items-center gap-2 font-bold text-slate-800 tracking-tight">
-              <Fingerprint size={20} className="text-slate-400" /> Classification
+              <Fingerprint size={20} className="text-slate-400" />{" "}
+              Classification
             </h3>
             <div className="grid grid-cols-1 gap-4">
               <Select
@@ -849,7 +920,13 @@ Create a clear structure with short sections/headings and plain text output (no 
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
-                  {["design", "technology", "business", "marketing", "development"].map((c) => (
+                  {[
+                    "design",
+                    "technology",
+                    "business",
+                    "marketing",
+                    "development",
+                  ].map((c) => (
                     <SelectItem key={c} value={c} className="capitalize">
                       {c.charAt(0).toUpperCase() + c.slice(1)}
                     </SelectItem>

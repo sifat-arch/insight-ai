@@ -12,7 +12,9 @@ interface ReviewFormData {
 }
 
 export default function ReviewForm() {
-  const { user, isLoading } = useSessionContext();
+  // ফিক্স: যদি useSessionContext আপনাকে isLoading না দেয়, তবে user ট্র্যাকিং দিয়ে কাস্টম লোডিং করা হলো
+  const { user } = useSessionContext() as any;
+  const [checkingAuth, setCheckingAuth] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [form, setForm] = useState<ReviewFormData>({
@@ -22,18 +24,19 @@ export default function ReviewForm() {
     rating: 0,
     comment: "",
   });
-  console.log("usre is", form);
 
-  useEffect(() => {
-    if (user) {
-      setForm((prev) => ({
-        ...prev,
-        name: user.name || "",
-        email: user.email || "",
-        image: user.image || "",
-      }));
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     setForm((prev) => ({
+  //       ...prev,
+  //       name: user.name || "",
+  //       email: user.email || "",
+  //       image: user.image || "",
+  //     }));
+  //   }
+  //   // ইউজার ডেটা চেক শেষ হলে লোডিং ফলস হবে
+  //   setCheckingAuth(false);
+  // }, [user]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -68,12 +71,14 @@ export default function ReviewForm() {
     }
   };
 
-  if (isLoading)
+  // ফিক্সড লোডিং স্টেট
+  if (checkingAuth)
     return (
       <div className="text-center mt-20 animate-pulse text-gray-600">
         Loading form...
       </div>
     );
+
   if (!user)
     return (
       <div className="text-center mt-20 text-gray-600 font-medium">
@@ -102,13 +107,14 @@ export default function ReviewForm() {
                 className="w-14 h-14 rounded-full border-2 border-[#1C4D8D] object-cover"
               />
             ) : (
+              /* ফিক্স: form.name খালি থাকলে যাতে প্রথম অক্ষর ক্র্যাশ না করে */
               <div className="w-14 h-14 rounded-full bg-[#1C4D8D] flex items-center justify-center text-white font-bold">
-                {form.name.charAt(0)}
+                {form.name ? form.name.charAt(0) : "U"}
               </div>
             )}
             <div>
               <p className="font-bold text-[#0F172A] text-lg leading-tight">
-                {form.name}
+                {form.name || "User Name"}
               </p>
               <p className="text-sm text-gray-600">{form.email}</p>
             </div>

@@ -29,7 +29,7 @@ function OutputSection() {
   const { content, isLoading, error } = useTemplateOutput();
 
   return (
-    <div className="bg-[#0F2854] border border-white/10 rounded-3xl p-8 min-h-[600px] flex flex-col">
+    <div className="bg-[#0F2854] border border-white/10 rounded-3xl p-8 h-full flex flex-col overflow-hidden">
       {/* Status Messages */}
       {isLoading && (
         <div className="mb-6 p-4 bg-[#0c234b] border border-[#1C4D8D]/30 rounded-2xl text-center">

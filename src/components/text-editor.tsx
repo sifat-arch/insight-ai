@@ -79,13 +79,12 @@ const Tiptap = ({
   }, [content, editor]);
 
   return (
-    <div className="bg-background max-w-screen relative md:rounded-xl border ">
-      {editor && (
-        <>
-          <ToolBar editor={editor} />
-        </>
-      )}
-      <EditorContent editor={editor} className="min-h-120 px-4 py-3" />
+    <div className="bg-background max-w-screen relative md:rounded-xl border h-full overflow-hidden flex flex-col">
+      {editor && <ToolBar editor={editor} />}
+      <EditorContent
+        editor={editor}
+        className="flex-1 min-h-0 overflow-y-auto px-4 py-3"
+      />
     </div>
   );
 };
@@ -119,9 +118,7 @@ function LinkComponent({
 
   return (
     <Popover open={isLinkPopoverOpen} onOpenChange={setIsLinkPopoverOpen}>
-      <PopoverTrigger asChild>
-        {children}
-      </PopoverTrigger>
+      <PopoverTrigger asChild>{children}</PopoverTrigger>
       <PopoverContent className="w-80 p-4">
         <div className="flex flex-col gap-4">
           <h3 className="font-medium">Insert Link</h3>
@@ -241,7 +238,7 @@ const ToolBar = ({ editor }: { editor: Editor }) => {
           <UnderlineIcon className="h-4 w-4" />
         </Toggle>
 
-        <Toggle 
+        <Toggle
           size="sm"
           pressed={editorState.isStrike}
           onPressedChange={() => editor.chain().focus().toggleStrike().run()}

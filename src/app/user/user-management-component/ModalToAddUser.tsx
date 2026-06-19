@@ -2,8 +2,18 @@
 
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
-import { X, User, Mail, Upload, FileText, Shield, Zap, Loader2, CheckCircle2 } from "lucide-react";
-import { useuploadToCloudinary } from "@/app/Project-dashboard/hooks/useuploadToCloudinary"; // Adjust path as necessary
+import {
+  X,
+  User,
+  Mail,
+  Upload,
+  FileText,
+  Shield,
+  Zap,
+  Loader2,
+  CheckCircle2,
+} from "lucide-react";
+import { useuploadToCloudinary } from "@/app/Project-Dashboard/hooks/useuploadToCloudinary";
 
 type UserForm = {
   name: string;
@@ -25,10 +35,14 @@ type Props = {
   addUserToTable: (user: any) => void;
 };
 
-export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Props) {
+export default function AddUserModal({
+  isOpen,
+  setIsOpen,
+  addUserToTable,
+}: Props) {
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [user, setUser] = useState<UserForm>({
     name: "",
     email: "",
@@ -44,12 +58,15 @@ export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Prop
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
   ) => {
     const { name, value, type } = e.target;
     setUser((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
+      [name]:
+        type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
     }));
   };
 
@@ -95,66 +112,95 @@ export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Prop
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#050a18]/80 backdrop-blur-md" onClick={() => setIsOpen(false)} />
+      <div
+        className="absolute inset-0 bg-[#050a18]/80 backdrop-blur-md"
+        onClick={() => setIsOpen(false)}
+      />
 
       <div className="relative w-full max-w-2xl bg-[#0d1425] border border-white/10 rounded-[2.5rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-        
         {/* Glow Decor */}
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-blue-600/10 blur-[80px] rounded-full" />
-        
+
         <div className="relative p-8 pb-0 flex justify-between items-start">
           <div>
             <h3 className="text-2xl font-black tracking-tight text-white uppercase italic">
               Initialize <span className="text-blue-500">New Admin</span>
             </h3>
-            <p className="text-gray-400 text-sm mt-1">Direct system-level account provisioning.</p>
+            <p className="text-gray-400 text-sm mt-1">
+              Direct system-level account provisioning.
+            </p>
           </div>
-          <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/5 rounded-xl text-gray-500 hover:text-white transition-colors">
+          <button
+            onClick={() => setIsOpen(false)}
+            className="p-2 hover:bg-white/5 rounded-xl text-gray-500 hover:text-white transition-colors"
+          >
             <X size={20} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="relative p-8 grid grid-cols-2 gap-5">
-          
+        <form
+          onSubmit={handleSubmit}
+          className="relative p-8 grid grid-cols-2 gap-5"
+        >
           {/* Custom Cloudinary Upload Section */}
           <div className="col-span-2">
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              onChange={handleFileUpload} 
-              className="hidden" 
-              accept="image/*" 
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileUpload}
+              className="hidden"
+              accept="image/*"
             />
-            <div 
+            <div
               onClick={() => fileInputRef.current?.click()}
               className={`group relative flex flex-col items-center justify-center border-2 border-dashed rounded-2xl p-6 transition-all cursor-pointer 
-                ${user.image ? 'border-green-500/40 bg-green-500/5' : 'border-white/10 bg-white/[0.02] hover:border-blue-500/50 hover:bg-blue-500/5'}`}
+                ${user.image ? "border-green-500/40 bg-green-500/5" : "border-white/10 bg-white/[0.02] hover:border-blue-500/50 hover:bg-blue-500/5"}`}
             >
               {uploading ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="animate-spin text-blue-500" size={32} />
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">Uploading...</span>
+                  <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">
+                    Uploading...
+                  </span>
                 </div>
               ) : user.image ? (
                 <div className="flex flex-col items-center gap-2">
                   <div className="relative">
-                    <img src={user.image} alt="Preview" className="w-16 h-16 rounded-xl object-cover ring-2 ring-green-500/50" />
-                    <div className="absolute -top-2 -right-2 bg-green-500 rounded-full p-1"><CheckCircle2 size={12} className="text-white"/></div>
+                    <img
+                      src={user.image}
+                      alt="Preview"
+                      className="w-16 h-16 rounded-xl object-cover ring-2 ring-green-500/50"
+                    />
+                    <div className="absolute -top-2 -right-2 bg-green-500 rounded-full p-1">
+                      <CheckCircle2 size={12} className="text-white" />
+                    </div>
                   </div>
-                  <span className="text-[10px] font-bold text-green-400 uppercase">Change Image</span>
+                  <span className="text-[10px] font-bold text-green-400 uppercase">
+                    Change Image
+                  </span>
                 </div>
               ) : (
                 <>
-                  <Upload className="text-gray-500 group-hover:text-blue-500 transition-colors mb-2" size={24} />
-                  <p className="text-sm font-bold text-gray-400 group-hover:text-white transition-colors">Upload Avatar to Cloudinary</p>
-                  <p className="text-[10px] text-gray-600 uppercase mt-1">PNG, JPG up to 5MB</p>
+                  <Upload
+                    className="text-gray-500 group-hover:text-blue-500 transition-colors mb-2"
+                    size={24}
+                  />
+                  <p className="text-sm font-bold text-gray-400 group-hover:text-white transition-colors">
+                    Upload Avatar to Cloudinary
+                  </p>
+                  <p className="text-[10px] text-gray-600 uppercase mt-1">
+                    PNG, JPG up to 5MB
+                  </p>
                 </>
               )}
             </div>
           </div>
 
           <div className="relative group col-span-2 md:col-span-1">
-            <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors" size={16} />
+            <User
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors"
+              size={16}
+            />
             <input
               type="text"
               name="name"
@@ -166,7 +212,10 @@ export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Prop
           </div>
 
           <div className="relative group col-span-2 md:col-span-1">
-            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors" size={16} />
+            <Mail
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors"
+              size={16}
+            />
             <input
               type="email"
               name="email"
@@ -178,7 +227,10 @@ export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Prop
           </div>
 
           <div className="relative group col-span-2">
-            <FileText className="absolute left-4 top-4 text-gray-500 group-focus-within:text-blue-500 transition-colors" size={16} />
+            <FileText
+              className="absolute left-4 top-4 text-gray-500 group-focus-within:text-blue-500 transition-colors"
+              size={16}
+            />
             <textarea
               name="bio"
               placeholder="Bio / System Notes"
@@ -188,38 +240,74 @@ export default function AddUserModal({ isOpen, setIsOpen, addUserToTable }: Prop
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-black tracking-[0.2em] text-gray-500 ml-1">Access Level</label>
-            <select name="role" className="bg-white/5 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none appearance-none" onChange={handleChange}>
-              <option className="bg-[#0d1425]" value="user">User</option>
-              <option className="bg-[#0d1425]" value="admin">admin</option>
-              <option className="bg-[#0d1425]" value="editor">editor</option>
+            <label className="text-[10px] uppercase font-black tracking-[0.2em] text-gray-500 ml-1">
+              Access Level
+            </label>
+            <select
+              name="role"
+              className="bg-white/5 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none appearance-none"
+              onChange={handleChange}
+            >
+              <option className="bg-[#0d1425]" value="user">
+                User
+              </option>
+              <option className="bg-[#0d1425]" value="admin">
+                admin
+              </option>
+              <option className="bg-[#0d1425]" value="editor">
+                editor
+              </option>
             </select>
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-black tracking-[0.2em] text-gray-500 ml-1">Plan</label>
-            <select name="plan" className="bg-white/5 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none appearance-none" onChange={handleChange}>
-              <option className="bg-[#0d1425]" value="free">Free</option>
-              <option className="bg-[#0d1425]" value="pro">Pro</option>
+            <label className="text-[10px] uppercase font-black tracking-[0.2em] text-gray-500 ml-1">
+              Plan
+            </label>
+            <select
+              name="plan"
+              className="bg-white/5 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none appearance-none"
+              onChange={handleChange}
+            >
+              <option className="bg-[#0d1425]" value="free">
+                Free
+              </option>
+              <option className="bg-[#0d1425]" value="pro">
+                Pro
+              </option>
             </select>
           </div>
 
           {/* Toggles */}
           <div className="col-span-2 flex flex-wrap gap-8 py-3 border-y border-white/5 my-2">
             <label className="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" name="emailVerified" className="hidden peer" onChange={handleChange} />
+              <input
+                type="checkbox"
+                name="emailVerified"
+                className="hidden peer"
+                onChange={handleChange}
+              />
               <div className="w-5 h-5 rounded-md border border-white/20 flex items-center justify-center peer-checked:bg-blue-600 transition-all">
                 <Shield size={12} className="text-white" />
               </div>
-              <span className="text-xs font-bold text-gray-400 group-hover:text-white transition-colors uppercase tracking-widest">Verify</span>
+              <span className="text-xs font-bold text-gray-400 group-hover:text-white transition-colors uppercase tracking-widest">
+                Verify
+              </span>
             </label>
 
             <label className="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" name="isBlocked" className="hidden peer" onChange={handleChange} />
+              <input
+                type="checkbox"
+                name="isBlocked"
+                className="hidden peer"
+                onChange={handleChange}
+              />
               <div className="w-5 h-5 rounded-md border border-white/20 flex items-center justify-center peer-checked:bg-red-600 transition-all">
                 <Zap size={12} className="text-white" />
               </div>
-              <span className="text-xs font-bold text-gray-400 group-hover:text-white transition-colors uppercase tracking-widest">Restrict</span>
+              <span className="text-xs font-bold text-gray-400 group-hover:text-white transition-colors uppercase tracking-widest">
+                Restrict
+              </span>
             </label>
           </div>
 
